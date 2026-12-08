@@ -1,0 +1,44 @@
+name: Security & Unit Tests CI
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  unit-tests:
+    name: Run xUnit Security Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore WebGoatCore.Tests/WebGoatCore.Tests.csproj
+
+      - name: Run Unit Tests
+        run: dotnet test WebGoatCore.Tests/WebGoatCore.Tests.csproj --no-restore --configuration Release --logger "console;verbosity=normal"
+
+  dependency-scan:
+    name: NuGet Vulnerability Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore WebGoat.NET
+        run: dotnet restore WebGoat.NET/WebGoat.NET.csproj
+
+      - name: Check for vulnerable NuGet packages
+        run: dotnet list WebGoat.NET/WebGoat.NET.csproj package --vulnerable
