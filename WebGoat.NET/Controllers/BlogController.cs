@@ -30,17 +30,31 @@ namespace WebGoatCore.Controllers
         }
 
         [HttpPost("{entryId}")]
+        [ValidateAntiForgeryToken]
         public IActionResult Reply(int entryId, string contents)
         {
-            var userName = User?.Identity?.Name ?? "Anonymous";
-            var response = new BlogResponse()
+             try
             {
-                Author = userName,
-                Contents = contents,
-                BlogEntryId = entryId,
-                ResponseDate = DateTime.Now
-            };
-            _blogResponseRepository.CreateBlogResponse(response);
+                var validatedContent = new BlogContent(contents);
+                var userName = User?.Identity?.Name ?? "Anonymous";
+
+                var response = new BlogResponse(
+                    blogEntryId: entryId,
+                    author: userName,
+                    content: validatedContent,
+                    responseDate: DateTime.Now
+                );
+
+                _blogResponseRepository.CreateBlogResponse(response);
+                return RedirectToAction("Index");
+            }
+            catch (ArgumentException ex)
+            {
+                // Fail Securely: Vis en kontrolleret fejlbesked uden stack trace
+                ModelState.AddModelError(string.Empty, ex.Message);
+                var blogEntry = _blogEntryRepository.GetBlogEntry(entryId);
+                return View(blogEntry);
+            }
 
             return RedirectToAction("Index");
         }
