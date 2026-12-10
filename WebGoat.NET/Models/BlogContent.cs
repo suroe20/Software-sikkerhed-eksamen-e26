@@ -18,21 +18,21 @@ namespace WebGoatCore.Models
         public BlogContent(string? rawContent, int maxLength = DefaultMaxLength)
         {
             if (string.IsNullOrWhiteSpace(rawContent))
-            {
-                throw new ArgumentException("Indholdet må ikke være tomt.", nameof(rawContent));
-            }
+                {
+                    throw new ArgumentException("Kommentaren må ikke være tom.");
+                }
 
-            var trimmed = rawContent.Trim();
+                var trimmed = rawContent.Trim();
 
-            if (trimmed.Length > maxLength)
-            {
-                throw new ArgumentException($"Indholdet må højst være {maxLength} tegn.", nameof(rawContent));
-            }
+                if (trimmed.Length > maxLength)
+                {
+                    throw new ArgumentException($"Kommentaren må højst være {maxLength} tegn.");
+                }
 
-            if (!AllowedCharactersRegex.IsMatch(trimmed))
-            {
-                throw new ArgumentException("Indholdet indeholder ugyldige tegn (HTML eller specialkode er ikke tilladt).", nameof(rawContent));
-            }
+                if (!AllowedCharactersRegex.IsMatch(trimmed))
+                {
+                    throw new ArgumentException("Kommentaren indeholder ugyldige tegn.");
+                }
 
             Value = trimmed;
         }
