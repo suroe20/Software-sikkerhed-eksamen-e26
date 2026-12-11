@@ -22,7 +22,7 @@ namespace WebGoatCore.Tests
         [InlineData("<b>Bold HTML</b>")]
         public void BlogContent_HtmlOrScriptInput_ThrowsArgumentException(string maliciousInput)
         {
-            // Act & Assert (Verificerer Misbrugstilfælde MC-03 afvises ved tillidsgrænsen)
+            // Act & Assert (Verificerer Misbrugstilfælde 3 afvises ved tillidsgrænsen)
             Assert.Throws<ArgumentException>(() => new BlogContent(maliciousInput));
         }
 

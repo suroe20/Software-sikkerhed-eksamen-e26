@@ -5,6 +5,14 @@ namespace WebGoatCore.Models
 {
     public class BlogResponse
     {
+        public int Id { get; private set; }
+        public int BlogEntryId { get; private set; }
+        public DateTime ResponseDate { get; private set; }
+        public string Author { get; private set; }
+        public string Contents { get; private set; }
+
+        public virtual BlogEntry BlogEntry { get; private set; }
+
         protected BlogResponse() { }
 
         // Sikker constructor der håndhæver objektinvarians ved oprettelse
@@ -30,13 +38,5 @@ namespace WebGoatCore.Models
             Contents = content.Value;
             ResponseDate = responseDate;
         }
-
-        public int Id { get; private set; }
-        public int BlogEntryId { get; private set; }
-        public DateTime ResponseDate { get; private set; }
-        public string Author { get; private set; }
-        public string Contents { get; private set; }
-
-        public virtual BlogEntry BlogEntry { get; private set; }
     }
 }
